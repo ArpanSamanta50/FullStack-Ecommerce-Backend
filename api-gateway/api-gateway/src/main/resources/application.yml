@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 10000
+        response-timeout: 10s
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://localhost:5173"
+              - "https://full-stack-ecommerce-frontend-liart.vercel.app/"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+
+      routes:
+        - id: auth-services
+          uri: lb://AUTH-SERVICES
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - StripPrefix=2
+
+        - id: auth-protected
+          uri: lb://AUTH-SERVICES
+          predicates:
+            - Path=/api/v1/authUser/**
+          filters:
+            - StripPrefix=2
+            - AuthenticationFilter
+
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/v1/user/**
+          filters:
+            - StripPrefix=2
+            - AuthenticationFilter
+
+
+
+        - id: product-services-protected
+          uri: lb://PRODUCT-SERVICES
+          predicates:
+            - Path=/api/v1/product/**
+          filters:
+            - StripPrefix=2
+            - AuthenticationFilter
+
+
+
+
+jwt:
+  secretKey: uyfihfueigfyegiunfnjfg8ygwuhd79383hue86t49uhg4iug8fdbc8yd79hnxhdg8du0j33u80jd9jpiwh9w84u48hf89j49ht4h84j8h48
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

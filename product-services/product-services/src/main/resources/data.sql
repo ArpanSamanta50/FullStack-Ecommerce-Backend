@@ -1,0 +1,29 @@
+--INSERT INTO product_entity (
+--  title, product_desc, discount_price, discount_percentage, quantity, band, color,
+--  first_level_category, second_level_category, third_level_category
+--)
+--VALUES
+--(
+--  'Men''s Casual Shirt',
+--  'Comfortable cotton shirt perfect for everyday wear.',
+--  35.99, 15, 100, 'Levi''s', 'Navy Blue',
+--  'Fashion', 'Men', 'Shirts'
+--),
+--(
+--  'Women''s Summer Dress',
+--  'Lightweight floral dress for casual and party wear.',
+--  49.99, 20, 80, 'Zara', 'Red',
+--  'Fashion', 'Women', 'Dresses'
+--),
+--(
+--  'Men''s Formal Blazer',
+--  'Slim-fit blazer ideal for office or formal occasions.',
+--  120.00, 25, 30, 'Raymond', 'Black',
+--  'Fashion', 'Men', 'Blazers'
+--),
+--(
+--  'Women''s Maxi Dress',
+--  'Elegant floor-length dress with chiffon fabric.',
+--  89.50, 30, 45, 'H&M', 'Green',
+--  'Fashion', 'Women', 'Maxi Dresses'
+--);
